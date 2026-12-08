@@ -1,38 +1,40 @@
-# Scripts Affinity pour traceur
+# Affinity scripts for pen plotters
 
-Scripts pour **Affinity 3.3 et versions suivantes**, pour préparer et exporter des dessins vers un traceur à stylo (AxiDraw, vpype, Inkscape, Saxi, FontHatch, LayoutHelper…).
+Scripts for **Affinity 3.3 and later** to prepare drawings and export them for a pen plotter (AxiDraw, vpype, Inkscape, Saxi, FontHatch, LayoutHelper…).
 
-## Les plugins
+> The scripts' dialogs and messages are in French. This documentation quotes those labels as they appear, with a translation in parentheses.
 
-| Dossier | Script | Rôle | Système de fichiers |
+## Plugins
+
+| Folder | Script | What it does | File system access |
 |---|---|---|---|
-| [`pen-plotter-export/`](pen-plotter-export/) | `PenPlotterExport.js` | Exporte un SVG en mm, sans rectangle de plan de travail, avec les vraies épaisseurs et un calque par stylo (couleur × épaisseur). | oui |
-| [`pen-plotter-preview/`](pen-plotter-preview/) | `PenPlotterPreview.js` | Montre avant l'export dans quel stylo ira chaque objet, et corrige épaisseur, couleur et étirement d'un stylo entier. | non |
-| [`embedded-svg-to-group/`](embedded-svg-to-group/) | `EmbeddedSvgToGroup.js` | Convertit un SVG incorporé (placé) en groupe de courbes modifiables, à la même place et à la même taille. | oui |
+| [`pen-plotter-export/`](pen-plotter-export/) | `PenPlotterExport.js` | Exports an SVG sized in mm, without the artboard rectangle, with the real stroke widths and one layer per pen (colour × width). | yes |
+| [`pen-plotter-preview/`](pen-plotter-preview/) | `PenPlotterPreview.js` | Shows, before export, which pen each object goes to, and fixes the width, colour and stretching of a whole pen at once. | no |
+| [`embedded-svg-to-group/`](embedded-svg-to-group/) | `EmbeddedSvgToGroup.js` | Converts an embedded (placed) SVG into a group of editable curves, at the same position and size. | yes |
 
-Chaque dossier contient le script, sa documentation (`README.md`) et ses fichiers de test (`test/`).
+Each folder holds the script, its documentation (`README.md`) and its test files (`test/`).
 
-### Enchaînement conseillé
-1. **EmbeddedSvgToGroup** : convertir les SVG placés en courbes.
-2. **PenPlotterPreview** : vérifier les stylos et corriger les épaisseurs inattendues.
-3. **PenPlotterExport** : exporter le SVG pour le traceur.
+### Suggested workflow
+1. **EmbeddedSvgToGroup**: convert placed SVGs into curves.
+2. **PenPlotterPreview**: check the pens and fix unexpected stroke widths.
+3. **PenPlotterExport**: export the SVG for the plotter.
 
 ## Installation
-Commune aux trois scripts.
+The same for all three scripts.
 
-1. Dans **Réglages → Exécution de scripts** :
-   - coche **Activer l'exécution de scripts Affinity** ;
-   - pour les scripts qui en ont besoin (voir le tableau), coche **Accéder au système de fichiers** et ajoute ton dossier d'exports (par exemple le Bureau) dans la liste **Accès au système de fichiers**.
-2. Ouvre l'**Éditeur de script** (menu Fenêtre), clique dans la zone de code et colle le contenu du fichier `.js`. Le menu « Importer des scripts… » n'accepte pas les fichiers `.js`.
-3. Si le script a besoin du système de fichiers, coche **Système de fichiers** dans le menu **⚙** à côté d'**Exécuter**. Chaque script garde ses propres autorisations, définies au moment où il a été créé.
-4. Clique sur **Enregistrer sous…** pour garder le script dans ta bibliothèque.
+1. In **Settings → Script Execution**:
+   - tick **Enable Affinity script execution**;
+   - for the scripts that need it (see the table), tick **Access the file system** and add your export folder (the Desktop, for example) to the **File system access** list.
+2. Open the **Script Editor** (Window menu), click in the code area and paste the contents of the `.js` file. The "Import Scripts…" menu does not accept `.js` files.
+3. If the script needs the file system, tick **File System** in the **⚙** menu next to **Run**. Each script keeps its own permissions, set when it was created.
+4. Click **Save As…** to keep the script in your library.
 
-## Structure du dépôt
+## Repository layout
 ```
 .
-├── README.md                    ← ce fichier
+├── README.md                    ← this file
 ├── docs/
-│   └── developpement.md         ← notes sur l'API de scripts d'Affinity et méthode de test
+│   └── development.md           ← notes on Affinity's scripting API and how to test
 ├── pen-plotter-export/
 │   ├── PenPlotterExport.js
 │   ├── README.md
@@ -47,5 +49,5 @@ Commune aux trois scripts.
     └── test/
 ```
 
-## Développement
-Les scripts de `test/` se lancent dans l'Éditeur de script, comme les plugins : la plupart créent un document de test. Voir [docs/developpement.md](docs/developpement.md) pour les comportements vérifiés de l'API d'Affinity et la méthode de test.
+## Development
+The scripts in `test/` run in the Script Editor like the plugins; most of them create a test document. See [docs/development.md](docs/development.md) for verified behaviours of Affinity's API and the testing method.
