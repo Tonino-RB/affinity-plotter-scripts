@@ -1,0 +1,4 @@
+.DS_Store
+*_plotter*.svg
+*.af~
+.claude/settings.local.json
